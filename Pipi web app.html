@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭明慧 (Pipi) 學習樂園</title>
+    <style>
+        :root {
+            --primary: #EC4899;
+            --primary-dark: #DB2777;
+            --pink-light: #FCE7F3;
+            --pink-soft: #FDF2F8;
+            --pink-border: #F9A8D4;
+            --secondary: #F59E0B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --purple: #8B5CF6;
+            --bg-color: #FFF0F6;
+            --card-bg: #FFFFFF;
+            --text-color: #4A154B;
+            --border-radius: 20px;
+            --font-size-large: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: "PingFang HK", "Traditional Chinese", "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            background: linear-gradient(135deg, #FFF0F6 0%, #FCE7F3 100%);
+            color: var(--text-color);
+            font-size: var(--font-size-large);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar - Pink Theme */
+        header {
+            background: linear-gradient(90deg, #DB2777 0%, #EC4899 60%, #F472B6 100%);
+            color: white;
+            padding: 12px 18px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 14px rgba(219, 39, 119, 0.25);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .student-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .student-avatar {
+            width: 52px; height: 52px;
+            background-color: #FFF;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; border: 3px solid #FBCFE8;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-badge {
+            background: #FFF;
+            color: #DB2777;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 18px;
+            display: flex; align-items: center; gap: 6px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .lucky-trigger-btn {
+            background: #F59E0B;
+            color: white;
+            border: 2px solid white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Helper Banner */
+        .helper-bar {
+            background: #FDF2F8;
+            border: 3px solid #F472B6;
+            border-radius: 16px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            color: #9D174D;
+        }
+
+        .helper-icon {
+            font-size: 32px;
+            background: #FCE7F3;
+            padding: 6px 10px;
+            border-radius: 12px;
+            border: 2px solid #F472B6;
+        }
+
+        /* App Container */
+        .app-container {
+            flex: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 18px;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.08);
+            border: 3px solid var(--pink-border);
+        }
+
+        /* Checklist */
+        .checklist-card { background: #FCE7F3; border-color: #F472B6; }
+        .checklist-title {
+            font-size: 20px; font-weight: bold; color: #9D174D;
+            margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+        }
+
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+        }
+
+        .check-item {
+            background: white; padding: 10px 14px; border-radius: 14px;
+            display: flex; align-items: center; gap: 10px; font-size: 17px;
+            border: 2px solid #FBCFE8; cursor: pointer; transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .check-item.completed {
+            background: #DCFCE7; border-color: var(--success); color: #15803D;
+        }
+
+        .check-box {
+            width: 24px; height: 24px; border-radius: 6px; border: 2px solid #F472B6;
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        .check-item.completed .check-box {
+            background: var(--success); border-color: var(--success); color: white;
+        }
+
+        /* Mood Selector */
+        .mood-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px;
+        }
+
+        .mood-btn {
+            background: #FFF5F8; border: 3px solid #FBCFE8; border-radius: 16px;
+            padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+            cursor: pointer; transition: transform 0.15s;
+        }
+
+        .mood-btn.selected {
+            border-color: #DB2777; background: #FCE7F3;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.25);
+        }
+
+        .mood-icon { font-size: 36px; }
+        .mood-label { font-size: 18px; font-weight: bold; color: #831843; }
+
+        /* Mind Reading Banner Card */
+        .mind-reading-hero {
+            background: linear-gradient(135deg, #FCE7F3 0%, #F3E8FF 100%);
+            border: 3px solid #EC4899;
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mind-reading-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2);
+        }
+
+        .mr-badge {
+            background: #DB2777; color: white; padding: 4px 12px;
+            border-radius: 10px; font-size: 15px; font-weight: bold; align-self: flex-start;
+        }
+
+        /* Lessons Grid */
+        .lessons-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;
+        }
+
+        .lesson-card-btn {
+            background: #FFF9FB; border: 3px solid #F472B6; border-radius: 16px;
+            padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+            cursor: pointer; transition: all 0.2s; gap: 8px;
+        }
+
+        .lesson-card-btn:hover {
+            border-color: #DB2777; transform: translateY(-2px);
+            background: #FCE7F3;
+        }
+
+        .lesson-num {
+            background: #EC4899; color: white; padding: 4px 10px;
+            border-radius: 10px; font-size: 15px; font-weight: bold; align-self: flex-start;
+        }
+
+        .lesson-title { font-size: 20px; font-weight: bold; color: #831843; margin: 4px 0; }
+        .lesson-desc { font-size: 16px; color: #9D174D; line-height: 1.4; }
+
+        /* Activity View */
+        .view-screen { display: none; flex-direction: column; gap: 14px; }
+        .view-screen.active { display: flex; }
+
+        .act-header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #FCE7F3; padding: 12px 16px; border-radius: 14px; border: 2px solid #F472B6;
+            flex-wrap: wrap; gap: 8px;
+        }
+
+        .back-btn {
+            background: #9D174D; color: white; border: none; padding: 8px 16px;
+            border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer;
+        }
+
+        /* Teaching Tool Box */
+        .tool-box {
+            background: #FFF5F8; border: 3px solid #F472B6; border-radius: 16px;
+            padding: 14px; display: flex; flex-direction: column; gap: 8px;
+        }
+
+        .tool-title {
+            font-size: 19px; font-weight: bold; color: #BE185D;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .tool-content {
+            background: white; border-radius: 12px; padding: 12px;
+            border: 2px solid #FBCFE8; font-size: 18px; line-height: 1.5; color: #4A154B;
+        }
+
+        /* Scenario Box */
+        .scenario-box { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+
+        .tag-row {
+            display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px;
+        }
+
+        .exercise-tag {
+            background: #EC4899; color: white;
+            padding: 4px 14px; border-radius: 12px; font-size: 16px; font-weight: bold;
+        }
+
+        .illustration-container {
+            width: 100%; max-width: 480px; height: 195px; background: #FFF5F8;
+            border: 4px solid #F472B6; border-radius: 20px; display: flex;
+            align-items: center; justify-content: center; overflow: hidden;
+        }
+
+        .scenario-text-box {
+            background: #FDF2F8; border: 3px solid #EC4899; border-radius: 16px;
+            padding: 16px; width: 100%; font-size: 22px; font-weight: bold; color: #831843;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            text-align: left; line-height: 1.5;
+        }
+
+        .speak-btn {
+            background: #EC4899; color: white; border: none; width: 46px; height: 46px;
+            border-radius: 50%; font-size: 22px; cursor: pointer; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* 4 Choices Options Grid */
+        .options-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 4px;
+        }
+
+        .opt-btn {
+            background: white; border: 3px solid #F9A8D4; border-radius: 16px;
+            padding: 14px 16px; font-size: 20px; font-weight: bold; color: #4A154B;
+            cursor: pointer; transition: all 0.15s; display: flex; align-items: center;
+            justify-content: flex-start; text-align: left; min-height: 76px; gap: 10px;
+            line-height: 1.4;
+        }
+
+        .opt-btn:hover { border-color: #EC4899; background: #FFF5F8; }
+        .opt-btn:active { transform: scale(0.98); }
+
+        .opt-btn.correct {
+            background: #DCFCE7 !important; border-color: #22C55E !important; color: #14532D !important;
+        }
+
+        .opt-btn.wrong {
+            background: #FEE2E2 !important; border-color: #EF4444 !important; color: #7F1D1D !important;
+        }
+
+        /* Feedback Modal */
+        .feedback-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(74, 21, 75, 0.7);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+        }
+
+        .feedback-card {
+            background: white; padding: 26px; border-radius: 24px; text-align: center;
+            max-width: 440px; width: 92%; display: flex; flex-direction: column; align-items: center; gap: 14px;
+            border: 4px solid #EC4899;
+            animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .feedback-icon { font-size: 64px; }
+        .next-btn {
+            background: #EC4899; color: white; border: none; padding: 12px 28px;
+            border-radius: 14px; font-size: 20px; font-weight: bold; cursor: pointer; width: 100%;
+        }
+
+        /* =========================================================
+           LUCKY DRAW & MINI-GAMES OVERLAY
+           ========================================================= */
+        .lucky-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(74, 21, 75, 0.85);
+            display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 12px;
+        }
+
+        .lucky-modal {
+            background: #FFF5F8;
+            border: 5px solid #EC4899;
+            border-radius: 26px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+        }
+
+        .mystery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .mystery-card {
+            background: linear-gradient(135deg, #F472B6 0%, #DB2777 100%);
+            color: white;
+            border: 4px solid #FFF;
+            border-radius: 18px;
+            height: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(219, 39, 119, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .mystery-card:hover { transform: scale(1.04); }
+        .mystery-card.revealed {
+            background: white;
+            color: #831843;
+            border-color: #EC4899;
+            font-size: 18px;
+            padding: 8px;
+        }
+
+        /* Mini Game Containers */
+        .minigame-area {
+            width: 100%;
+            background: white;
+            border: 3px solid #F472B6;
+            border-radius: 18px;
+            padding: 16px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Game 1: Whack-a-Mole Chef */
+        .mole-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 280px;
+        }
+        .mole-hole {
+            width: 85px; height: 85px; background: #FCE7F3; border: 3px solid #EC4899;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 42px; cursor: pointer;
+        }
+
+        /* Game 2: Memory Match */
+        .memory-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 340px;
+        }
+        .mem-card {
+            height: 72px; background: #EC4899; color: white; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; cursor: pointer; border: 2px solid #DB2777;
+        }
+        .mem-card.open { background: #FFF; border-color: #10B981; }
+
+        /* Game 3: Tic Tac Toe */
+        .ttt-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 240px;
+        }
+        .ttt-cell {
+            width: 74px; height: 74px; background: #FFF5F8; border: 3px solid #EC4899;
+            border-radius: 14px; font-size: 36px; display: flex; align-items: center;
+            justify-content: center; cursor: pointer; font-weight: bold;
+        }
+
+        /* Game 4: Seriously Impossible Maze */
+        #maze-canvas {
+            border: 4px solid #DB2777;
+            border-radius: 12px;
+            background: #FFF;
+            max-width: 100%;
+        }
+
+        .dpad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 56px);
+            grid-template-rows: repeat(2, 56px);
+            gap: 6px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .dpad-btn {
+            background: #EC4899; color: white; border: none; border-radius: 12px;
+            font-size: 24px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 3px 0 #9D174D;
+        }
+        .dpad-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        @media (max-width: 680px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .mood-grid { grid-template-columns: repeat(3, 1fr); }
+            .lessons-grid { grid-template-columns: 1fr; }
+            .mystery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        #confetti-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Bar -->
+    <header>
+        <div class="student-badge">
+            <div class="student-avatar">🐱</div>
+            <div>
+                <div>郭明慧 (Pipi) 🎀 學習樂園</div>
+                <div style="font-size: 14px; opacity: 0.95;">KS2D | 貓咪 🐱 • 動物 🐰 陪你學</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="lucky-trigger-btn" onclick="openLuckyDraw()" title="立即試玩抽獎">🎁 幸運抽獎</button>
+            <div class="stats-badge">
+                <span>⭐ 星星：</span>
+                <span id="star-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+
+        <!-- Cheerleader Bar -->
+        <div class="helper-bar">
+            <div class="helper-icon">🐱🎀</div>
+            <div id="helper-speech">小貓咪：「Pipi 你好！今天一起開心學習吧！喵～」</div>
+        </div>
+
+        <!-- Lesson Procedure Checklist -->
+        <div class="card checklist-card">
+            <div class="checklist-title">🐾 課堂小步驟 (Checklist)</div>
+            <div class="checklist-items">
+                <div class="check-item" id="chk-step1" onclick="scrollToSection('sec-feeling')">
+                    <div class="check-box" id="chk-box1">1</div>
+                    <span>1. 選現在心情 🐱</span>
+                </div>
+                <div class="check-item" id="chk-step2">
+                    <div class="check-box" id="chk-box2">2</div>
+                    <span>2. 看小提示卡 🐰</span>
+                </div>
+                <div class="check-item" id="chk-step3">
+                    <div class="check-box" id="chk-box3">3</div>
+                    <span>3. 玩練習題目 🐶</span>
+                </div>
+                <div class="check-item" id="chk-step4">
+                    <div class="check-box" id="chk-box4">4</div>
+                    <span>4. 幸運大抽獎 🎁</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <div id="main-dashboard" style="display: flex; flex-direction: column; gap: 14px;">
+            
+            <!-- Step 1: Choose Mood -->
+            <div class="card" id="sec-feeling">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 8px; color: #831843;">
+                    🐱 步驟 1：我現在的心情
+                </div>
+                <div class="mood-grid">
+                    <div class="mood-btn" onclick="selectMood('開心', '😸')">
+                        <span class="mood-icon">😸</span>
+                        <span class="mood-label">開心</span>
+                    </div>
+                    <div class="mood-btn" onclick="selectMood('平靜', '🐱')">
+                        <span class="mood-icon">🐱</span>
+                        <span class="mood-label">平靜</span>
+                    </div>
+                    <div class="mood-btn" onclick="selectMood('擔心', '😿')">
+                        <span class="mood-icon">😿</span>
+                        <span class="mood-label">有點擔心</span>
+                    </div>
+                    <div class="mood-btn" onclick="selectMood('想哭', '😭')">
+                        <span class="mood-icon">😭</span>
+                        <span class="mood-label">想哭</span>
+                    </div>
+                    <div class="mood-btn" onclick="selectMood('生氣', '😾')">
+                        <span class="mood-icon">😾</span>
+                        <span class="mood-label">生氣</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mind Reading 50 Questions -->
+            <div class="mind-reading-hero" onclick="startMindReadingModule()">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="mr-badge">💭 想法解讀 • 50題</span>
+                    <span style="font-size: 24px;">🐱🐰🐶</span>
+                </div>
+                <div style="font-size: 22px; font-weight: bold; color: #831843;">
+                    💭 猜猜別人「想法泡泡」在想什麼？
+                </div>
+                <div style="font-size: 17px; color: #9D174D;">
+                    看表情、看動作，一起猜猜大家的心思！
+                </div>
+                <div style="font-size: 17px; font-weight: bold; color: #DB2777;">
+                    按這裡開始玩 (50題) ➔
+                </div>
+            </div>
+
+            <!-- Step 2: Choose Lesson -->
+            <div class="card">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 12px; color: #831843;">
+                    🐾 步驟 2：選擇今天練習 (每課 30 題)
+                </div>
+                <div id="view-lessons" class="lessons-grid">
+                    <!-- Lesson cards dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="card" style="background: #FDF2F8; border-color: #F472B6;">
+                <div style="font-size: 19px; font-weight: bold; color: #9D174D; margin-bottom: 6px;">
+                    🌟 我的成績單
+                </div>
+                <div id="record-summary" style="font-size: 18px; color: #831843;">
+                    請先選心情，再選課堂開始喔！
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Interactive Lesson Screen -->
+        <div id="activity-view" class="card view-screen">
+            <div class="act-header">
+                <button class="back-btn" onclick="exitActivity()">⬅️ 回首頁</button>
+                <div id="act-title" style="font-size: 19px; font-weight: bold; color: #9D174D;">課堂名稱</div>
+                <div id="act-progress" style="font-size: 18px; font-weight: bold; color: #DB2777;">第 1 / 30 題</div>
+            </div>
+
+            <!-- Teaching Tool Box -->
+            <div class="tool-box" id="teaching-tool-box">
+                <div class="tool-title">
+                    <span>💡 小提示卡</span>
+                    <button class="speak-btn" onclick="speakToolText()" style="width: 38px; height: 38px; font-size: 18px;" title="讀出來">🔊</button>
+                </div>
+                <div class="tool-content" id="tool-content-body">
+                    <!-- Dynamic material content -->
+                </div>
+            </div>
+
+            <!-- Scenario & Illustration -->
+            <div class="scenario-box">
+                <div class="tag-row">
+                    <div class="exercise-tag" id="ex-type-tag">🐱 練習</div>
+                    <div style="font-size: 22px;">🐾 🎀 🐱</div>
+                </div>
+
+                <div class="illustration-container" id="svg-illustration">
+                    <!-- SVG illustration -->
+                </div>
+
+                <div class="scenario-text-box">
+                    <span id="scenario-text">題目載入中...</span>
+                    <button class="speak-btn" onclick="speakCurrentText()" title="讀題目">🔊</button>
+                </div>
+            </div>
+
+            <!-- 4 Choice Options -->
+            <div class="options-grid" id="options-container">
+                <!-- Dynamic 4 Options -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Positive Feedback Modal -->
+    <div class="feedback-overlay" id="feedback-modal">
+        <div class="feedback-card">
+            <div class="feedback-icon" id="fb-icon">😸</div>
+            <div style="font-size: 26px; font-weight: bold; color: #DB2777;" id="fb-title">答對了！</div>
+            <div style="font-size: 19px; color: #4A154B; line-height: 1.5;" id="fb-msg">好棒！</div>
+            <button class="next-btn" id="fb-btn" onclick="nextQuestion()">下一題 ➡️</button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LUCKY DRAW & 6 MYSTERY CARDS MODAL
+         ========================================================= -->
+    <div class="lucky-overlay" id="lucky-overlay">
+        <div class="lucky-modal">
+            <div style="font-size: 26px; font-weight: bold; color: #DB2777;">
+                🎁 幸運大抽獎！選一張神秘卡！
+            </div>
+            <div style="font-size: 17px; color: #831843;">
+                🐱 哇！恭喜你觸發抽獎！選一張粉紅卡片吧！
+            </div>
+
+            <!-- 6 Mystery Cards Grid -->
+            <div class="mystery-grid" id="mystery-grid">
+                <!-- Dynamically shuffled 6 cards -->
+            </div>
+
+            <!-- Instant Result Box -->
+            <div id="lucky-instant-box" style="display:none; flex-direction:column; gap:12px; width:100%;">
+                <div id="lucky-instant-msg" style="font-size: 22px; font-weight: bold; color: #9D174D;"></div>
+                <button class="next-btn" onclick="closeLuckyDraw()">繼續上課 ➡️</button>
+            </div>
+
+            <!-- Game 1: Whack-a-Mole Chef -->
+            <div class="minigame-area" id="game-mole">
+                <div style="font-size: 22px; font-weight: bold; color: #DB2777;">🔨 打地鼠大廚 (Whack-a-Mole Chef)</div>
+                <div style="font-size: 17px;">點擊冒出來的地鼠大廚 🐹👨‍🍳！時間：<span id="mole-time">15</span>秒 | 分數：<span id="mole-score">0</span></div>
+                <div class="mole-grid" id="mole-grid"></div>
+                <button class="next-btn" id="mole-done-btn" style="display:none;" onclick="finishMiniGame(5)">領取 5 顆星星並繼續上課 ➡️</button>
+            </div>
+
+            <!-- Game 2: Memory Match Cards -->
+            <div class="minigame-area" id="game-memory">
+                <div style="font-size: 22px; font-weight: bold; color: #DB2777;">🧠 記憶配對卡 (Memory Match)</div>
+                <div style="font-size: 17px;">找出相同的兩張卡片！已配對：<span id="mem-pairs">0</span> / 4</div>
+                <div class="memory-grid" id="memory-grid"></div>
+                <button class="next-btn" id="mem-done-btn" style="display:none;" onclick="finishMiniGame(5)">配對成功！領取 5 顆星星並繼續 ➡️</button>
+            </div>
+
+            <!-- Game 3: Tic Tac Toe Challenge -->
+            <div class="minigame-area" id="game-ttt">
+                <div style="font-size: 22px; font-weight: bold; color: #DB2777;">⭕❌ 井字過三關 (Pipi 🐱 vs 小兔 🐰)</div>
+                <div style="font-size: 17px;" id="ttt-status">輪到你了！點擊空格放 🐱</div>
+                <div class="ttt-grid" id="ttt-grid"></div>
+                <button class="next-btn" id="ttt-done-btn" style="display:none;" onclick="finishMiniGame(5)">完成挑戰！領取星星並繼續 ➡️</button>
+            </div>
+
+            <!-- Game 4: Seriously Impossible Maze -->
+            <div class="minigame-area" id="game-maze">
+                <div style="font-size: 21px; font-weight: bold; color: #DB2777;">🌀 超級迷宮大挑戰 (Maze)</div>
+                <div style="font-size: 16px;">幫小貓 🐱 走到終點找小兔 🐰！(可用鍵盤或下方按鈕)</div>
+                <canvas id="maze-canvas" width="280" height="280"></canvas>
+                <!-- Touch D-Pad -->
+                <div class="dpad-grid">
+                    <div></div>
+                    <button class="dpad-btn" onclick="moveMaze(0, -1)">⬆️</button>
+                    <div></div>
+                    <button class="dpad-btn" onclick="moveMaze(-1, 0)">⬅️</button>
+                    <button class="dpad-btn" onclick="moveMaze(0, 1)">⬇️</button>
+                    <button class="dpad-btn" onclick="moveMaze(1, 0)">➡️</button>
+                </div>
+                <button class="next-btn" style="background:#64748B; margin-top:4px;" onclick="finishMiniGame(3)">完成 / 跳過迷宮並繼續上課 ➡️</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Global State
+        const state = {
+            stars: 0,
+            startFeeling: '',
+            currentMode: 'lesson',
+            currentLessonId: null,
+            currentQuestionIndex: 0,
+            currentQuestions: [],
+            correctStreakForDraw: 0,
+            sessionStats: { totalAttempted: 0, successfulCount: 0 },
+            completedSteps: [false, false, false, false]
+        };
+
+        // Web Audio API Sound
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'star') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(1760, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(180, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        // Cantonese Speech Synthesis
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const cleanText = text.replace(/<[^>]*>?/gm, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'zh-HK'; utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        function speakCurrentText() { speakText(document.getElementById('scenario-text').innerText); }
+        function speakToolText() { speakText(document.getElementById('tool-content-body').innerText); }
+
+        function updateStarDisplay() {
+            if (state.stars < 0) state.stars = 0; // Floored at 0
+            document.getElementById('star-count').innerText = state.stars;
+        }
+
+        function selectMood(mood, emoji) {
+            state.startFeeling = mood;
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            document.getElementById('helper-speech').innerText = `小貓咪：「收到！你現在覺得${mood} ${emoji}，我們開始吧！喵～」`;
+            speakText(`現在心情是${mood}`);
+            updateChecklistStep(1, true);
+            updateSummary();
+        }
+
+        function updateChecklistStep(stepNum, isDone) {
+            state.completedSteps[stepNum - 1] = isDone;
+            const item = document.getElementById(`chk-step${stepNum}`);
+            const box = document.getElementById(`chk-box${stepNum}`);
+            if (isDone) { item.classList.add('completed'); box.innerText = '✓'; }
+        }
+
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        // =========================================================================
+        // SHORTENED, SEN-FRIENDLY 50 MIND-READING QUESTIONS
+        // =========================================================================
+        const mindReadingBase = [
+            {
+                typeTag: "💭 [看動作]", svgType: "mr_watch",
+                text: "同學一邊聽你說話，一邊不停看手錶。他在想什麼？",
+                correct: "他趕時間，想快點離開。",
+                wrongs: ["他手錶壞了。", "他想聽你多講一小時。", "他想送手錶給你。"],
+                explanation: "一直看手錶代表趕時間喔！"
+            },
+            {
+                typeTag: "💭 [聽語氣]", svgType: "mr_sarcasm",
+                text: "你一個人畫完整張海報。組員嘆氣說：「你自己做晒啦。」她心裡覺得怎樣？",
+                correct: "她沒有份畫，有點不開心。",
+                wrongs: ["她覺得不用做很開心。", "她讚你畫得最美。", "她想睡覺了。"],
+                explanation: "嘆氣代表她也想一起合作畫畫。"
+            },
+            {
+                typeTag: "💭 [看距離]", svgType: "mr_space",
+                text: "你看同學看漫畫，站得很近。同學把書縮向胸口並退後。他在想什麼？",
+                correct: "你站得太近，他覺得很擠迫。",
+                wrongs: ["他眼睛近視。", "他想和你抱抱。", "他討厭這本漫畫。"],
+                explanation: "退後一步代表需要多一點空間。"
+            },
+            {
+                typeTag: "💭 [看表情]", svgType: "mr_hide",
+                text: "同學跑步跌倒，眼紅紅卻笑著說：「一點都不痛！」他心裡其實怎樣？",
+                correct: "其實很痛，但不想在大家面前哭。",
+                wrongs: ["他完全不覺得痛。", "他覺得跌倒很好玩。", "他在開玩笑。"],
+                explanation: "眼紅紅代表很痛，他只是想保持堅強。"
+            },
+            {
+                typeTag: "💭 [分對錯]", svgType: "mr_bump",
+                text: "同學被書包絆倒，不小心撞到你，立刻說「對唔住」。他是故意的嗎？",
+                correct: "不是故意，他不小心撞到很抱歉。",
+                wrongs: ["他故意推你。", "他想和你玩撞撞樂。", "他想搶你的位置。"],
+                explanation: "立刻說對不起代表不是故意的。"
+            },
+            {
+                typeTag: "💭 [看老師]", svgType: "mr_teacher",
+                text: "你做完功課用筆敲桌子。老師看著你，把手指放嘴唇上。老師想你怎樣做？",
+                correct: "老師想你保持安靜，不要吵到同學。",
+                wrongs: ["老師想和你一起打拍子。", "老師忘記怎麼教書。", "老師叫你大聲讀書。"],
+                explanation: "手指放嘴唇上是「請安靜」的意思。"
+            },
+            {
+                typeTag: "💭 [收禮物]", svgType: "mr_gift",
+                text: "表妹畫了一張歪歪斜斜的生日卡給你，緊張問：「鍾唔鍾意？」她想你怎樣說？",
+                correct: "謝謝她的心意，說卡片很可愛。",
+                wrongs: ["說她畫得太歪要重畫。", "把卡片退還給她。", "不說話直接走開。"],
+                explanation: "收禮物時要感謝別人的心意！"
+            },
+            {
+                typeTag: "💭 [看反應]", svgType: "mr_bored",
+                text: "你講了十分鐘恐龍，同學一直低頭吃飯，只說「哦」。同學在想什麼？",
+                correct: "他對恐龍沒興趣，想聊別的事。",
+                wrongs: ["他很喜歡聽恐龍。", "他喉嚨痛不能說話。", "他在背誦恐龍名字。"],
+                explanation: "只說「哦」代表想換其他話題了。"
+            },
+            {
+                typeTag: "💭 [聽拒絕]", svgType: "mr_decline",
+                text: "你約同學放學去圖書館，他皺眉說：「我今日好多功課呀……」他的意思是？",
+                correct: "他今天沒空去，怕直接拒絕令你傷心。",
+                wrongs: ["他叫你幫他做功課。", "他不知道圖書館在哪。", "他一定會去圖書館。"],
+                explanation: "這是禮貌的拒絕，說「沒關係，下次再約」就好。"
+            },
+            {
+                typeTag: "💭 [猜想法]", svgType: "mr_belief",
+                text: "媽媽把你的水壺放進書包，你剛才在洗手間沒看見。你出來會去哪裡找水壺？",
+                correct: "去原本放水壺的桌面上找。",
+                wrongs: ["直接去書包裡拿。", "去雪櫃裡面找。", "去廁所裡面找。"],
+                explanation: "因為你沒看見媽媽拿走，所以會先去原本的地方找。"
+            }
+        ];
+
+        const mindReadingQuestions = [];
+        for (let i = 0; i < 50; i++) {
+            const item = mindReadingBase[i % mindReadingBase.length];
+            const rawOpts = [
+                { text: item.correct, correct: true },
+                { text: item.wrongs[0], correct: false },
+                { text: item.wrongs[1], correct: false },
+                { text: item.wrongs[2], correct: false }
+            ];
+            const shuffled = rawOpts
+                .map((val, idx) => ({ val, sort: (idx * 5 + i * 3) % 4 }))
+                .sort((a, b) => a.sort - b.sort)
+                .map(obj => obj.val);
+            const letters = ["A. ", "B. ", "C. ", "D. "];
+            mindReadingQuestions.push({
+                typeTag: item.typeTag,
+                svgType: item.svgType,
+                text: `【第 ${i + 1}/50 題】${item.text}`,
+                options: shuffled.map((opt, idx) => ({ text: letters[idx] + opt.text, correct: opt.correct })),
+                explanation: item.explanation
+            });
+        }
+
+        // =========================================================================
+        // SHORTENED, SEN-FRIENDLY 12 LESSONS (30 QUESTIONS EACH = 360)
+        // =========================================================================
+        const shortLessonBanks = {
+            1: [
+                {
+                    typeTag: "📖 [社交故事]",
+                    text: "電腦室突然要維修，不能用電腦。明慧可以說什麼？",
+                    correct: "冷靜說：「改變沒關係！」看看其他活動。",
+                    wrongs: ["大哭大叫並推桌子。", "躺在地上不肯起來。", "生氣到放學不說話。"],
+                    explanation: "說「改變沒關係！」，心情就會變輕鬆！"
+                },
+                {
+                    typeTag: "🐱 [自選獎勵]",
+                    text: "練習有點難，明慧看了看粉紅貓咪獎勵卡。她應該怎樣做？",
+                    correct: "提醒自己完成任務就有獎勵，繼續努力。",
+                    wrongs: ["要求現在立刻看卡通。", "把獎勵卡撕爛。", "趴在桌上不肯做。"],
+                    explanation: "先完成練習，就能拿到喜歡的小獎勵！"
+                }
+            ],
+            2: [
+                {
+                    typeTag: "🌬️ [克服三步驟]",
+                    text: "遇到困難時，「克服三步驟」的正確順序是什麼？",
+                    correct: "1.察覺困難 ➔ 2.深呼吸3次 ➔ 3.說「我試下啦」",
+                    wrongs: ["1.大叫 ➔ 2.哭泣 ➔ 3.推開書本", "1.說我試下啦 ➔ 2.大哭 ➔ 3.離開", "1.深呼吸 ➔ 2.尖叫 ➔ 3.撕紙張"],
+                    explanation: "停一停、深呼吸 3 次、說「我試下啦」！"
+                },
+                {
+                    typeTag: "🐱 [小貓提提你]",
+                    text: "為什麼遇到困難要先「深呼吸 3 次」？",
+                    correct: "讓心跳變慢，身體放鬆，大腦冷靜。",
+                    wrongs: ["為了拖延時間。", "為了給老師看表演。", "因為不能說話。"],
+                    explanation: "深呼吸可以幫身體降溫冷靜喔！"
+                }
+            ],
+            3: [
+                {
+                    typeTag: "✋ [舉手求助]",
+                    text: "題目太難不會做，明慧應該怎樣向老師求助？",
+                    correct: "舉手平靜說：「老師，請幫忙。」",
+                    wrongs: ["把工作紙揉成一團。", "大聲哭叫「唔識做呀！」", "自己隨便亂畫一通。"],
+                    explanation: "舉手說「請幫忙」，老師就會來幫你！"
+                },
+                {
+                    typeTag: "⏳ [平靜等待]",
+                    text: "老師說：「你安坐等我 1 分鐘。」明慧應該怎樣做？",
+                    correct: "雙手放好安坐，慢慢數 1 到 60 等待。",
+                    wrongs: ["每 5 秒大叫一次老師。", "自己站起來走出課室。", "用腳踢前面的椅子。"],
+                    explanation: "安坐平靜等 1 分鐘，非常棒！"
+                }
+            ],
+            4: [
+                {
+                    typeTag: "⚡ [突發變動]",
+                    text: "原本上美術課，臨時改上音樂課。明慧應該怎樣做？",
+                    correct: "演練「克服三步驟」3次，平靜去上音樂課。",
+                    wrongs: ["堅持留在課室畫畫。", "全程雙手抱胸不唱歌。", "大聲質問老師。"],
+                    explanation: "用克服三步驟 3 次，就能適應新安排！"
+                }
+            ],
+            5: [
+                {
+                    typeTag: "🏫 [改去音樂室]",
+                    text: "課堂臨時改去音樂室，明慧到達後應該怎樣做？",
+                    correct: "放好個人物品，平靜安坐至少 3 分鐘。",
+                    wrongs: ["在音樂室到處跑跳。", "大聲叫我要回課室。", "把書包丟在地上。"],
+                    explanation: "放好物品、安坐 3 分鐘，表現滿分！"
+                }
+            ],
+            6: [
+                {
+                    typeTag: "🏠 [家校合作]",
+                    text: "在家裡遇到沒吃過的新食物，明慧應該怎樣做？",
+                    correct: "深呼吸，說「我試下啦」，先試吃一小口。",
+                    wrongs: ["把整碟菜推開大叫。", "跑回房間鎖門大哭。", "逼媽媽煮另一道菜。"],
+                    explanation: "在家用三步驟，記得填寫「家校合作頁」！"
+                }
+            ],
+            7: [
+                {
+                    typeTag: "🧩 [小步子教學]",
+                    text: "面對全新遊戲，小步子練習的正確順序是？",
+                    correct: "摸教具 5 秒 ➔ 看示範 30 秒 ➔ 玩 1 分鐘",
+                    wrongs: ["直接推開新遊戲。", "閉上眼睛大聲尖叫。", "搶走老師的教具。"],
+                    explanation: "一步一步慢慢試，新遊戲其實很好玩！"
+                }
+            ],
+            8: [
+                {
+                    typeTag: "🎲 [專注 3 分鐘]",
+                    text: "玩新棋類遊戲時走錯一步棋，有點想哭。明慧應該？",
+                    correct: "用「克服三步驟」，2 分鐘內停止哭叫繼續玩。",
+                    wrongs: ["把整盤棋掃落地上。", "大哭 10 分鐘不肯停。", "偷偷把棋子移回去。"],
+                    explanation: "2 分鐘內冷靜下來，繼續開心下棋！"
+                }
+            ],
+            9: [
+                {
+                    typeTag: "⏱️ [限時 5 分鐘]",
+                    text: "限時 5 分鐘任務遇到難題，明慧應該在多久內停止哭叫？",
+                    correct: "在「1 分鐘內」用深呼吸停止哭叫，專注玩 5 分鐘。",
+                    wrongs: ["把計時器按停。", "大叫時間不夠呀！", "放棄任務不做了。"],
+                    explanation: "1 分鐘內快速冷靜，專注 5 分鐘超厲害！"
+                }
+            ],
+            10: [
+                {
+                    typeTag: "♟️ [換棋子顏色]",
+                    text: "藍色棋子不見了，老師換一顆黃色棋子給你。明慧應該？",
+                    correct: "1 分鐘內保持平靜，微笑說：「換顏色沒關係！」",
+                    wrongs: ["大哭說我只要藍色。", "把黃色棋子丟在地上。", "發脾氣不肯繼續玩。"],
+                    explanation: "換顏色沒關係，分數和規則都一樣！"
+                }
+            ],
+            11: [
+                {
+                    typeTag: "🤝 [勝敗禮儀]",
+                    text: "桌遊輸了比賽，明慧平靜後應該對對手說什麼？",
+                    correct: "友善地說：「恭喜你！下次再玩！」",
+                    wrongs: ["大叫「這不算數！」", "推翻棋盤不收拾。", "搶走對手的獎品。"],
+                    explanation: "輸了也有風度，說「下次再玩」最友善！"
+                }
+            ],
+            12: [
+                {
+                    typeTag: "🏆 [雙重挑戰]",
+                    text: "面對「臨時通知 + 全新限時遊戲」雙重挑戰，明慧應該？",
+                    correct: "1 分鐘內平靜用三步驟，專注玩 5 分鐘不哭叫。",
+                    wrongs: ["立刻跑出課室。", "大叫太難我不玩。", "拍打桌子發脾氣。"],
+                    explanation: "雙重挑戰成功通關！你是克服困難小達人！"
+                }
+            ]
+        };
+
+        function generateShort30Questions(lessonId) {
+            const bank = shortLessonBanks[lessonId];
+            const result = [];
+            const tags = ["🐱 [情境練習]", "🐰 [小兔挑戰]", "🐶 [小步子思考]", "🐾 [角色扮演]"];
+
+            for (let i = 0; i < 30; i++) {
+                const item = bank[i % bank.length];
+                const tag = tags[i % tags.length];
+                const rawOpts = [
+                    { text: item.correct, correct: true },
+                    { text: item.wrongs[0], correct: false },
+                    { text: item.wrongs[1], correct: false },
+                    { text: item.wrongs[2], correct: false }
+                ];
+                const shuffled = rawOpts
+                    .map((val, idx) => ({ val, sort: (idx * 7 + i * 3) % 4 }))
+                    .sort((a, b) => a.sort - b.sort)
+                    .map(obj => obj.val);
+                const letters = ["A. ", "B. ", "C. ", "D. "];
+
+                result.push({
+                    typeTag: `${tag} (${i + 1}/30)`,
+                    text: item.text,
+                    options: shuffled.map((opt, idx) => ({ text: letters[idx] + opt.text, correct: opt.correct })),
+                    explanation: item.explanation,
+                    svgType: lessonId % 2 === 0 ? 'cute_pets' : 'pink_animals'
+                });
+            }
+            return result;
+        }
+
+        const lessonsData = [
+            { id: 1, title: "第1課：改變沒關係 🐱", desc: "讀社交故事、選粉紅獎勵卡", toolHtml: "遇到改變時，深呼吸並說：「<b>改變沒關係！</b>」", questions: generateShort30Questions(1) },
+            { id: 2, title: "第2課：克服三步驟 🌬️", desc: "1.察覺 ➔ 2.深呼吸 ➔ 3.我試下啦", toolHtml: "三步驟：<b>1.停一停 ➔ 2.深呼吸3次 ➔ 3.說「我試下啦」</b>", questions: generateShort30Questions(2) },
+            { id: 3, title: "第3課：舉手求助與等待 ✋", desc: "說「請幫忙」、安坐等 1 分鐘", toolHtml: "舉手說：「<b>請幫忙</b>」或「<b>我想休息</b>」，安坐等 1 分鐘。", questions: generateShort30Questions(3) },
+            { id: 4, title: "第4課：突發變動演練 ⚡", desc: "辨認變動、演練三步驟 3 次", toolHtml: "發現時間表變了，演練<b>克服三步驟 3 次</b>！", questions: generateShort30Questions(4) },
+            { id: 5, title: "第5課：改去音樂室 🏫", desc: "跟老師走、放好物品安坐 3 分鐘", toolHtml: "改去音樂室不哭叫，放好書包<b>平靜安坐 3 分鐘</b>。", questions: generateShort30Questions(5) },
+            { id: 6, title: "第6課：家校合作練習 🏠", desc: "在家試新食物、寫家校合作頁", toolHtml: "在家遇到新食物，用三步驟並記錄在<b>家校合作頁</b>。", questions: generateShort30Questions(6) },
+            { id: 7, title: "第7課：新遊戲小步子 🧩", desc: "摸 5 秒 ➔ 看 30 秒 ➔ 玩 1 分鐘", toolHtml: "小步子：<b>摸教具 5 秒 ➔ 看示範 30 秒 ➔ 玩 1 分鐘</b>。", questions: generateShort30Questions(7) },
+            { id: 8, title: "第8課：桌遊專注 3 分鐘 🎲", desc: "專注玩 3 分鐘、2 分鐘內冷靜", toolHtml: "專注玩棋 <b>3 分鐘</b>，遇困難 <b>2 分鐘內</b>停止哭叫。", questions: generateShort30Questions(8) },
+            { id: 9, title: "第9課：限時 5 分鐘挑戰 ⏱️", desc: "專注玩 5 分鐘、1 分鐘內冷靜", toolHtml: "限時任務專注 <b>5 分鐘</b>，遇困難 <b>1 分鐘內</b>停止哭叫。", questions: generateShort30Questions(9) },
+            { id: 10, title: "第10課：換棋子顏色 ♟️", desc: "1 分鐘內平靜接受新顏色", toolHtml: "棋子換顏色沒關係！<b>1 分鐘內</b>保持平靜接受。", questions: generateShort30Questions(10) },
+            { id: 11, title: "第11課：勝敗社交禮儀 🤝", desc: "輸了說「恭喜你！下次再玩！」", toolHtml: "遊戲輸了不哭鬧，微笑說：「<b>恭喜你！下次再玩！</b>」", questions: generateShort30Questions(11) },
+            { id: 12, title: "第12課：雙重挑戰通關 🏆", desc: "臨時通知 + 新限時遊戲 5 分鐘", toolHtml: "雙重挑戰：<b>1 分鐘內平靜</b>，專注玩 <b>5 分鐘</b>不哭叫！", questions: generateShort30Questions(12) }
+        ];
+
+        function renderLessonGrid() {
+            const container = document.getElementById('view-lessons');
+            container.innerHTML = '';
+            lessonsData.forEach(lesson => {
+                const card = document.createElement('div');
+                card.className = 'lesson-card-btn';
+                card.onclick = () => startLesson(lesson.id);
+                card.innerHTML = `
+                    <div>
+                        <span class="lesson-num">課堂 ${lesson.id}</span>
+                        <div class="lesson-title">${lesson.title}</div>
+                        <div class="lesson-desc">${lesson.desc}</div>
+                    </div>
+                    <div style="font-size: 16px; font-weight: bold; color: #DB2777;">開始練習 (30題) ➔</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderIllustration(type) {
+            const container = document.getElementById('svg-illustration');
+            let svgHtml = '';
+
+            if (type && type.startsWith('mr_')) {
+                svgHtml = `
+                <svg width="100%" height="100%" viewBox="0 0 420 180">
+                    <rect width="420" height="180" fill="#FCE7F3"/>
+                    <circle cx="95" cy="95" r="45" fill="white" stroke="#EC4899" stroke-width="4"/>
+                    <text x="95" y="108" font-size="40" text-anchor="middle">🐱</text>
+                    <circle cx="155" cy="85" r="7" fill="white" stroke="#DB2777" stroke-width="3"/>
+                    <circle cx="175" cy="70" r="10" fill="white" stroke="#DB2777" stroke-width="3"/>
+                    <rect x="195" y="25" width="200" height="120" rx="24" fill="white" stroke="#DB2777" stroke-width="4" stroke-dasharray="6,4"/>
+                    <text x="295" y="70" font-size="18" font-weight="bold" fill="#DB2777" text-anchor="middle">💭 想法泡泡</text>
+                    <text x="295" y="105" font-size="17" font-weight="bold" fill="#831843" text-anchor="middle">猜猜他在想什麼？</text>
+                </svg>`;
+            } else if (type === 'cute_pets') {
+                svgHtml = `
+                <svg width="100%" height="100%" viewBox="0 0 420 180">
+                    <rect width="420" height="180" fill="#FDF2F8"/>
+                    <rect x="40" y="25" width="140" height="130" rx="18" fill="#FCE7F3" stroke="#DB2777" stroke-width="4"/>
+                    <text x="110" y="95" font-size="48" text-anchor="middle">🐰</text>
+                    <text x="110" y="135" font-size="16" font-weight="bold" fill="#9D174D" text-anchor="middle">小兔加油！</text>
+                    <rect x="230" y="25" width="150" height="130" rx="18" fill="#FCE7F3" stroke="#EC4899" stroke-width="4"/>
+                    <text x="305" y="95" font-size="48" text-anchor="middle">🐱</text>
+                    <text x="305" y="135" font-size="16" font-weight="bold" fill="#9D174D" text-anchor="middle">Pipi 最棒！</text>
+                </svg>`;
+            } else {
+                svgHtml = `
+                <svg width="100%" height="100%" viewBox="0 0 420 180">
+                    <rect width="420" height="180" fill="#FCE7F3"/>
+                    <rect x="35" y="25" width="350" height="130" rx="20" fill="white" stroke="#EC4899" stroke-width="4"/>
+                    <text x="210" y="80" font-size="44" text-anchor="middle">🐱 🐰 🐶 🐼</text>
+                    <text x="210" y="125" font-size="20" font-weight="bold" fill="#DB2777" text-anchor="middle">深呼吸 • 我試下啦！</text>
+                </svg>`;
+            }
+            container.innerHTML = svgHtml;
+        }
+
+        function startMindReadingModule() {
+            state.currentMode = 'mindreading';
+            state.currentLessonId = 'MR';
+            state.currentQuestionIndex = 0;
+            state.currentQuestions = mindReadingQuestions;
+
+            document.getElementById('main-dashboard').style.display = 'none';
+            document.getElementById('activity-view').classList.add('active');
+            document.getElementById('act-title').innerText = "💭 想法解讀 (50題)";
+            document.getElementById('tool-content-body').innerHTML = `👀 <b>看表情、看動作</b>，猜猜「想法泡泡」裡在想什麼！`;
+
+            updateChecklistStep(2, true);
+            updateChecklistStep(3, true);
+            loadQuestion();
+        }
+
+        function startLesson(lessonId) {
+            const lesson = lessonsData.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            state.currentMode = 'lesson';
+            state.currentLessonId = lessonId;
+            state.currentQuestionIndex = 0;
+            state.currentQuestions = lesson.questions;
+
+            document.getElementById('main-dashboard').style.display = 'none';
+            document.getElementById('activity-view').classList.add('active');
+            document.getElementById('act-title').innerText = lesson.title;
+            document.getElementById('tool-content-body').innerHTML = lesson.toolHtml;
+
+            updateChecklistStep(2, true);
+            updateChecklistStep(3, true);
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = state.currentQuestions[state.currentQuestionIndex];
+            document.getElementById('act-progress').innerText = `第 ${state.currentQuestionIndex + 1} / ${state.currentQuestions.length} 題`;
+            document.getElementById('scenario-text').innerText = q.text;
+            document.getElementById('ex-type-tag').innerText = q.typeTag;
+
+            renderIllustration(q.svgType);
+            speakText(q.text);
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerHTML = `<div>${opt.text}</div>`;
+                btn.onclick = () => handleAnswer(opt, btn, q.explanation);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(opt, btnElement, explanation) {
+            state.sessionStats.totalAttempted++;
+
+            if (opt.correct) {
+                state.sessionStats.successfulCount++;
+                state.correctStreakForDraw++;
+                state.stars++;
+                updateStarDisplay();
+                btnElement.classList.add('correct');
+                playSound('correct');
+
+                document.getElementById('helper-speech').innerText = `小貓咪：「太厲害啦 Pipi！又賺到 1 顆粉紅星星！🐱⭐」`;
+                showFeedback(true, "答對了！好棒！😸", `加 1 顆星星！\n💡 ${explanation}`);
+                triggerConfetti();
+            } else {
+                btnElement.classList.add('wrong');
+                playSound('wrong');
+                document.getElementById('helper-speech').innerText = `小貓咪：「沒關係，深呼吸，再試下啦！🐱💓」`;
+                showFeedback(false, "再試一次！🐱", "深呼吸，再看一次題目喔！");
+            }
+        }
+
+        function showFeedback(isCorrect, title, msg) {
+            const modal = document.getElementById('feedback-modal');
+            document.getElementById('fb-icon').innerText = isCorrect ? '😸' : '🐱';
+            document.getElementById('fb-title').innerText = title;
+            document.getElementById('fb-title').style.color = isCorrect ? '#DB2777' : '#9D174D';
+            document.getElementById('fb-msg').innerText = msg;
+            
+            modal.style.display = 'flex';
+            speakText(`${title}。${msg}`);
+        }
+
+        function nextQuestion() {
+            document.getElementById('feedback-modal').style.display = 'none';
+            state.currentQuestionIndex++;
+
+            // Trigger Lucky Draw every 3 correct answers!
+            if (state.correctStreakForDraw >= 3 && state.currentQuestionIndex < state.currentQuestions.length) {
+                state.correctStreakForDraw = 0;
+                openLuckyDraw();
+                return;
+            }
+
+            if (state.currentQuestionIndex < state.currentQuestions.length) {
+                loadQuestion();
+            } else {
+                finishLesson();
+            }
+        }
+
+        function finishLesson() {
+            updateChecklistStep(4, true);
+            playSound('star');
+            alert(`🎉 恭喜郭明慧完成全部練習！累積星星：${state.stars} 顆！`);
+            exitActivity();
+        }
+
+        function exitActivity() {
+            document.getElementById('activity-view').classList.remove('active');
+            document.getElementById('main-dashboard').style.display = 'flex';
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const summaryBox = document.getElementById('record-summary');
+            const moodText = state.startFeeling ? state.startFeeling : '未選';
+            summaryBox.innerHTML = `
+                <b>心情：</b> ${moodText} | <b>答對：</b> ${state.sessionStats.successfulCount} 題 | <b>星星：</b> ${state.stars} 顆 ⭐
+            `;
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = Array.from({length: 30}, () => ({
+                x: canvas.width / 2, y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 12, vy: (Math.random() - 0.5) * 12 - 3,
+                color: ['#EC4899', '#F472B6', '#F59E0B', '#A855F7', '#10B981'][Math.floor(Math.random()*5)],
+                size: Math.random() * 8 + 4
+            }));
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.3;
+                    ctx.fillStyle = p.color; ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                });
+                frame++;
+                if (frame < 40) requestAnimationFrame(animate);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animate();
+        }
+
+        // =========================================================================
+        // LUCKY DRAW SYSTEM (6 SHUFFLED MYSTERY CARDS + 4 MINI GAMES)
+        // =========================================================================
+        const luckyCardsPool = [
+            { id: 'bonus10', label: '🌟 +10 獎勵星星' },
+            { id: 'minus5', label: '😅 -5 星星' },
+            { id: 'mole', label: '🔨 打地鼠大廚' },
+            { id: 'memory', label: '🧠 記憶配對卡' },
+            { id: 'ttt', label: '⭕❌ 井字過三關' },
+            { id: 'maze', label: '🌀 超級迷宮挑戰' }
+        ];
+
+        let cardPicked = false;
+        let moleTimer = null;
+
+        function openLuckyDraw() {
+            updateChecklistStep(4, true);
+            cardPicked = false;
+            document.getElementById('lucky-overlay').style.display = 'flex';
+            document.getElementById('mystery-grid').style.display = 'grid';
+            document.getElementById('lucky-instant-box').style.display = 'none';
+            document.querySelectorAll('.minigame-area').forEach(el => el.style.display = 'none');
+
+            // Shuffle the 6 cards
+            const shuffled = [...luckyCardsPool].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('mystery-grid');
+            grid.innerHTML = '';
+
+            const cardIcons = ['🐱', '🎀', '🐶', '🐰', '🐾', '🌸'];
+            shuffled.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'mystery-card';
+                div.innerHTML = `<div>${cardIcons[idx]}</div><div style="font-size:16px;">神秘卡 ${idx + 1}</div>`;
+                div.onclick = () => revealMysteryCard(item, div);
+                grid.appendChild(div);
+            });
+
+            speakText("幸運大抽獎！請選一張神秘卡！");
+        }
+
+        function revealMysteryCard(item, cardEl) {
+            if (cardPicked) return;
+            cardPicked = true;
+
+            cardEl.classList.add('revealed');
+            cardEl.innerText = item.label;
+            playSound('star');
+
+            setTimeout(() => {
+                document.getElementById('mystery-grid').style.display = 'none';
+
+                if (item.id === 'bonus10') {
+                    state.stars += 10;
+                    updateStarDisplay();
+                    triggerConfetti();
+                    document.getElementById('lucky-instant-box').style.display = 'flex';
+                    document.getElementById('lucky-instant-msg').innerText = "🌟 哇！抽中 +10 獎勵星星！太幸運啦！";
+                    speakText("哇！抽中加十顆獎勵星星！");
+                } else if (item.id === 'minus5') {
+                    state.stars = Math.max(0, state.stars - 5); // Floored at 0
+                    updateStarDisplay();
+                    document.getElementById('lucky-instant-box').style.display = 'flex';
+                    document.getElementById('lucky-instant-msg').innerText = "😅 哎呀 -5 星星（最低 0 顆）！深呼吸沒關係，繼續加油！";
+                    speakText("哎呀扣五顆星星，深呼吸沒關係，繼續加油！");
+                } else if (item.id === 'mole') {
+                    startWhackAMole();
+                } else if (item.id === 'memory') {
+                    startMemoryGame();
+                } else if (item.id === 'ttt') {
+                    startTicTacToe();
+                } else if (item.id === 'maze') {
+                    startMazeGame();
+                }
+            }, 700);
+        }
+
+        function finishMiniGame(bonusStars) {
+            if (moleTimer) clearInterval(moleTimer);
+            state.stars += bonusStars;
+            updateStarDisplay();
+            triggerConfetti();
+            closeLuckyDraw();
+        }
+
+        function closeLuckyDraw() {
+            if (moleTimer) clearInterval(moleTimer);
+            document.getElementById('lucky-overlay').style.display = 'none';
+            // Seamlessly resume exact lesson progress
+            if (document.getElementById('activity-view').classList.contains('active')) {
+                if (state.currentQuestionIndex < state.currentQuestions.length) {
+                    loadQuestion();
+                } else {
+                    finishLesson();
+                }
+            } else {
+                updateSummary();
+            }
+        }
+
+        // --- MINI GAME 1: WHACK-A-MOLE CHEF ---
+        function startWhackAMole() {
+            const box = document.getElementById('game-mole');
+            box.style.display = 'flex';
+            document.getElementById('mole-done-btn').style.display = 'none';
+
+            let score = 0;
+            let timeLeft = 15;
+            document.getElementById('mole-score').innerText = score;
+            document.getElementById('mole-time').innerText = timeLeft;
+
+            const grid = document.getElementById('mole-grid');
+            grid.innerHTML = '';
+            const holes = [];
+            for (let i = 0; i < 9; i++) {
+                const h = document.createElement('div');
+                h.className = 'mole-hole';
+                h.onclick = () => {
+                    if (h.dataset.active === '1') {
+                        score++;
+                        document.getElementById('mole-score').innerText = score;
+                        h.innerText = '💥';
+                        h.dataset.active = '0';
+                        playSound('correct');
+                    }
+                };
+                grid.appendChild(h);
+                holes.push(h);
+            }
+
+            moleTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('mole-time').innerText = timeLeft;
+                holes.forEach(h => { h.innerText = ''; h.dataset.active = '0'; });
+
+                const randHole = holes[Math.floor(Math.random() * holes.length)];
+                randHole.innerText = '🐹👨‍🍳';
+                randHole.dataset.active = '1';
+
+                if (timeLeft <= 0) {
+                    clearInterval(moleTimer);
+                    holes.forEach(h => { h.innerText = '⭐'; h.dataset.active = '0'; });
+                    document.getElementById('mole-done-btn').style.display = 'block';
+                }
+            }, 900);
+        }
+
+        // --- MINI GAME 2: MEMORY MATCH CARDS ---
+        function startMemoryGame() {
+            const box = document.getElementById('game-memory');
+            box.style.display = 'flex';
+            document.getElementById('mem-done-btn').style.display = 'none';
+
+            const icons = ['🐱', '🐶', '🐰', '🎀', '🐱', '🐶', '🐰', '🎀'].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+
+            let flipped = [];
+            let matched = 0;
+            document.getElementById('mem-pairs').innerText = '0';
+
+            icons.forEach(icon => {
+                const card = document.createElement('div');
+                card.className = 'mem-card';
+                card.innerText = '❓';
+                card.onclick = () => {
+                    if (flipped.length >= 2 || card.classList.contains('open')) return;
+                    card.classList.add('open');
+                    card.innerText = icon;
+                    flipped.push({ card, icon });
+
+                    if (flipped.length === 2) {
+                        if (flipped[0].icon === flipped[1].icon) {
+                            matched++;
+                            document.getElementById('mem-pairs').innerText = matched;
+                            playSound('correct');
+                            flipped = [];
+                            if (matched === 4) {
+                                document.getElementById('mem-done-btn').style.display = 'block';
+                            }
+                        } else {
+                            setTimeout(() => {
+                                flipped.forEach(f => { f.card.classList.remove('open'); f.card.innerText = '❓'; });
+                                flipped = [];
+                            }, 650);
+                        }
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        // --- MINI GAME 3: TIC TAC TOE CHALLENGE ---
+        function startTicTacToe() {
+            const box = document.getElementById('game-ttt');
+            box.style.display = 'flex';
+            document.getElementById('ttt-done-btn').style.display = 'none';
+            document.getElementById('ttt-status').innerText = "輪到你了！點擊空格放 🐱";
+
+            const board = Array(9).fill('');
+            let gameOver = false;
+            const grid = document.getElementById('ttt-grid');
+            grid.innerHTML = '';
+
+            const winLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            function checkWin(sym) {
+                return winLines.some(line => line.every(idx => board[idx] === sym));
+            }
+
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'ttt-cell';
+                cell.onclick = () => {
+                    if (gameOver || board[i] !== '') return;
+                    board[i] = '🐱';
+                    cell.innerText = '🐱';
+                    playSound('correct');
+
+                    if (checkWin('🐱')) {
+                        document.getElementById('ttt-status').innerText = "🎉 Pipi 🐱 贏了！好厲害！";
+                        document.getElementById('ttt-done-btn').style.display = 'block';
+                        gameOver = true;
+                        return;
+                    }
+                    if (!board.includes('')) {
+                        document.getElementById('ttt-status').innerText = "🤝 平手！一樣很棒！";
+                        document.getElementById('ttt-done-btn').style.display = 'block';
+                        gameOver = true;
+                        return;
+                    }
+
+                    // Bunny AI move
+                    const empty = board.map((v, idx) => v === '' ? idx : null).filter(v => v !== null);
+                    const aiIdx = empty[Math.floor(Math.random() * empty.length)];
+                    board[aiIdx] = '🐰';
+                    grid.children[aiIdx].innerText = '🐰';
+
+                    if (checkWin('🐰')) {
+                        document.getElementById('ttt-status').innerText = "🐰 小兔贏了！下次再玩！";
+                        document.getElementById('ttt-done-btn').style.display = 'block';
+                        gameOver = true;
+                    }
+                };
+                grid.appendChild(cell);
+            }
+        }
+
+        // --- MINI GAME 4: SERIOUSLY IMPOSSIBLE MAZE (D-PAD + KEYBOARD) ---
+        const mazeLayout = [
+            [0,1,0,0,0,1,0,0,0,0],
+            [0,1,0,1,0,1,0,1,1,0],
+            [0,0,0,1,0,0,0,1,0,0],
+            [1,1,1,1,1,1,0,1,0,1],
+            [0,0,0,0,0,0,0,0,0,1],
+            [0,1,1,1,1,1,1,1,0,0],
+            [0,1,0,0,0,0,0,1,1,0],
+            [0,1,0,1,1,1,0,0,0,0],
+            [0,0,0,1,0,0,0,1,1,1],
+            [1,1,0,0,0,1,0,0,0,2]
+        ];
+        let playerPos = { x: 0, y: 0 };
+
+        function startMazeGame() {
+            const box = document.getElementById('game-maze');
+            box.style.display = 'flex';
+            playerPos = { x: 0, y: 0 };
+            drawMaze();
+        }
+
+        function drawMaze() {
+            const canvas = document.getElementById('maze-canvas');
+            const ctx = canvas.getContext('2d');
+            const size = 28;
+            ctx.clearRect(0, 0, 280, 280);
+
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    if (mazeLayout[r][c] === 1) {
+                        ctx.fillStyle = '#F472B6';
+                        ctx.fillRect(c * size, r * size, size, size);
+                    } else if (mazeLayout[r][c] === 2) {
+                        ctx.font = '22px sans-serif';
+                        ctx.fillText('🐰', c * size + 2, r * size + 22);
+                    }
+                }
+            }
+            ctx.font = '22px sans-serif';
+            ctx.fillText('🐱', playerPos.x * size + 2, playerPos.y * size + 22);
+        }
+
+        function moveMaze(dx, dy) {
+            if (document.getElementById('game-maze').style.display !== 'flex') return;
+            const nx = playerPos.x + dx;
+            const ny = playerPos.y + dy;
+            if (nx >= 0 && nx < 10 && ny >= 0 && ny < 10 && mazeLayout[ny][nx] !== 1) {
+                playerPos.x = nx;
+                playerPos.y = ny;
+                drawMaze();
+                if (mazeLayout[ny][nx] === 2) {
+                    playSound('star');
+                    alert("🎉 小貓 🐱 成功找到小兔 🐰 啦！獎勵 5 顆星星！");
+                    finishMiniGame(5);
+                }
+            }
+        }
+
+        // Keyboard support for Maze
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('game-maze').style.display !== 'flex') return;
+            if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); moveMaze(0, -1); }
+            if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); moveMaze(0, 1); }
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); moveMaze(-1, 0); }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); moveMaze(1, 0); }
+        });
+
+        window.onload = () => {
+            renderLessonGrid();
+            updateSummary();
+        };
+    </script>
+</body>
+</html>
